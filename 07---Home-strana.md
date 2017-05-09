@@ -116,3 +116,49 @@ Sad možemo da testiramo submitovanje.
 
 Ukoliko probate sa nekim praznim poljem da submitujete, dobćete grešku. Ako je sve OK dobićete success poruku i novi zadatak je upisan u bazu.
 
+## Kreiranje tabele
+
+Ispod forme dodaću novu sekciju za tabelu:
+
+```php
+  <div class="row">
+        <div class="col-md-8 col-md-offset-2">
+            <div class="panel panel-default">
+                <div class="panel-heading">My events</div>
+                <div class="panel-body">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Kreirano</th>
+                                <th>Naslov</th>
+                                <th>Opis</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($events as $event)
+                                <tr>
+                                    <td>{{ $event->created_at }}</td>
+                                    <td>{{ $event->title }}</td>
+                                    <td>{{ $event->description }}</td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+```
+
+Iz tabele vidite da koristim varijablu `events` koja trenutno ne postoji, moramo da je dodamo u metodu `index`:
+
+```php
+    public function index()
+    {
+        $events = Event::where('user_id', auth()->user()->id)->orderBy('created_at', 'desc')->get();
+
+        return view('home', compact('events'));
+    }
+```
+
+Prva linija `index` metode iz tabele `events` uzima linije koje pripadaju ulogovanom korisniku, sortira ih opadajuće po datumu i na kraju ubacuje ih u view fajl.
