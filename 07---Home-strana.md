@@ -162,3 +162,5 @@ Iz tabele vidite da koristim varijablu `events` koja trenutno ne postoji, moramo
 ```
 
 Prva linija `index` metode iz tabele `events` uzima linije koje pripadaju ulogovanom korisniku, sortira ih opadajuće po datumu i na kraju ubacuje ih u view fajl.
+
+Sa ovim smo završili sve što je trebalo za korisnike tipa zaposleni.
