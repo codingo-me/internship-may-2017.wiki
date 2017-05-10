@@ -36,16 +36,16 @@ Na ovoj stranici treba da se nalazi jedna forma za upisivanje novog dogadjaja u 
 
 Forma treba da sadrzi polja: naslov, opis i dugme submit. Oba polja su obavezna i potrebno je odraditi i backend validaciju da su polja ispunjena, detalji o validaciji https://laravel.com/docs/5.4/validation
 
-Tabela na istoj stranici sadrzi kolumne, naslov, opis i kreirano (created_at datum).
+Tabela na istoj stranici sadrži kolumne, naslov, opis i kreirano (created_at datum).
 
 Iz ovoga vidite da ova stranica treba da koristi neku tabelu u bazi podataka za upis svih ovih događaja, npr. tabela events.
 Polja koja su očigledna su: id, title, description, user_id, created_at, updated_at.
 
-Potrebno je da u tabeli na home stranici prikazujete samo događaje koji pripadaju ulogovanom korisniku, sortiranih opadajuće.
+Potrebno je da u tabeli na home stranici prikazujete samo događaje koji pripadaju ulogovanom korisniku, sortirane u opadajućem režimu.
 
 ## Admin stranica
 
-Ova stranica treba da ima samo gore navedenu tabelu, sa tim što ona ovdje treba da ima još jednu kolumnu, a to je ima korisnika. I ona treba da prikaže događaje svih korisnika.
+Ova stranica treba da ima samo gore navedenu tabelu, sa tim što ona ovdje treba da ima još jednu kolumnu, a to je ime korisnika. I ona treba da prikaže događaje svih korisnika.
 
 Obije stranice treba da imaju dugme Logout, koje vraca korisnika na login stranu.
 
@@ -65,4 +65,4 @@ Za kreiranje svih tabela u bazi podataka koristite migracije, kako bismo mogli k
 
 Ukoliko ubacite neke dodatne opcije koje se vama čine potrebnim, to će biti posmatrano kao plus. 
 
-Sav kod pišite na engleskom jeziku, frontend strane (koje korisnik vidi iz browsera) mogu da sadrze maternji jezik.
+Sav kod pišite na engleskom jeziku, frontend strane (koje korisnik vidi iz browsera) mogu da sadrže maternji jezik.
